@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mango Store</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js"></script>
+    
+</head>
+<body>
+    <section class="card">
+        <div class="Content">
+            <h1>Geeta Golden Mangoes</h1>
+
+            <p>
+                Experience the ultimate summer treat with our premium local mango harvest. Feast on the world-famous Hapus (Alphonso), sweet Kesar, and traditional Pairi mangoes—nurtured with love in Palghar's fertile soils and picked at perfect maturity.
+            </p>
+
+            <button class="call"><a href="main-page.html">Order your box of fresh happiness today!</a></button>
+        </div>
+    </section>
+</body>
+</html>
+
+<style>
+    body{
+    background: 
+    linear-gradient(
+        rgba(152, 110, 38, 0.4),
+        rgba(54, 37, 15, 0.8)
+    );
+    display:flex;
+    justify-content: center;
+    align-items: center;
+    min-height:100vh;
+    margin:0;
+}
+    .Content{
+        display:flex;
+        padding:20px;
+        height:750px;
+        width:500px;
+        background-color: rgb(8, 18, 30);
+        justify-content: flex-end;
+        align-items: center;
+        flex-direction: column;
+        margin:20px 10px 10px 20px;
+        border-radius:10px;
+        box-shadow:0 0 20px rgb(125, 67, 15);
+        border-color:black;
+        background-image:
+        linear-gradient(
+            rgba(201, 158, 71, 0.4),
+            rgba(0, 0, 0, 0.8)
+        ),
+        url("https://i.pinimg.com/736x/82/5c/27/825c27d4af70cbc20abd070fccd5a63a.jpg");
+        background-size:cover;
+        background-position: center;
+        border-radius: 20px;
+        flex-direction: column;
+    }
+
+    h1{
+        font-size: 80px;
+        color:rgb(192, 180, 167);
+        font-family:serif;
+    }
+
+    p{
+        font-size: 30px;
+        color:rgb(158, 142, 108);
+    }
+    button{
+        background-color: transparent;
+        border-radius:20px;
+        font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    }
+    .call a{
+        background-color: transparent;
+        border-radius: 10px;
+        color:rgb(239, 171, 87);
+        font-size: 25px;
+
+    }
+
+    .call a:hover{
+        color:white;
+        background-color:transparent;
+    }
+</style>
