@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>WeatherVerse</title>
+
+    <link rel="stylesheet" href="styles.css" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+    />
+  </head>
+
+  <body>
+    <!-- HERO -->
+
+    <section class="hero" id="hero">
+      <div class="overlay"></div>
+
+      <div class="particles"></div>
+
+      <!-- NAVBAR -->
+
+      <nav>
+        <h1 class="logo">WEATHERVERSE</h1>
+
+        <div class="menu-btn">
+          <i class="fa-solid fa-bars"></i>
+        </div>
+      </nav>
+
+      <!-- SEARCH -->
+
+      <div class="search-section">
+        <div class="search-box">
+          <i class="fa-solid fa-magnifying-glass"></i>
+
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="Search any place on Earth..."
+            autocomplete="off"
+          />
+        </div>
+
+        <div class="popular-places">
+          <span>Mumbai</span>
+
+          <span>Tokyo</span>
+
+          <span>Paris</span>
+
+          <span>Mount Everest</span>
+
+          <span>Sahara Desert</span>
+        </div>
+      </div>
+
+      <!-- HERO WEATHER -->
+
+      <div class="weather-main">
+        <h2 class="location" id="location">Tokyo, Japan</h2>
+
+        <h1 class="temperature" id="temperature">29°</h1>
+
+        <div class="weather-condition">
+          <i class="fa-solid fa-sun" id="weatherIcon"></i>
+
+          <span id="condition"> Sunny </span>
+        </div>
+      </div>
+
+      <!-- WEATHER DETAILS -->
+
+      <div class="weather-details">
+        <div class="detail-card">
+          <i class="fa-solid fa-temperature-half"></i>
+
+          <h3>Feels Like</h3>
+
+          <p id="feelsLike">31°C</p>
+        </div>
+
+        <div class="detail-card">
+          <i class="fa-solid fa-droplet"></i>
+
+          <h3 >Humidity</h3>
+
+          <p id="humidity">64%</p>
+        </div>
+
+        <div class="detail-card">
+          <i class="fa-solid fa-wind"></i>
+
+          <h3>Wind Speed</h3>
+
+          <p id="windSpeed">14 km/h</p>
+        </div>
+
+        <div class="detail-card">
+          <i class="fa-solid fa-eye"></i>
+
+          <h3>Visibility</h3>
+
+          <p id="visibility">10 km</p>
+        </div>
+
+        <div class="detail-card">
+          <i class="fa-solid fa-sun"></i>
+
+          <h3>UV Index</h3>
+
+          <p id="uvIndex">5</p>
+        </div>
+
+        <div class="detail-card">
+          <i class="fa-solid fa-gauge-high"></i>
+
+          <h3>Pressure</h3>
+
+          <p id="pressure">1012 hPa</p>
+        </div>
+
+        <div class="detail-card">
+          <i class="fa-solid fa-cloud-sun"></i>
+
+          <h3>Sunrise</h3>
+
+          <p id="sunrise">5:48 AM</p>
+        </div>
+
+        <div class="detail-card">
+          <i class="fa-solid fa-cloud-moon"></i>
+
+          <h3>Sunset</h3>
+
+          <p id="sunset">6:57 PM</p>
+        </div>
+      </div>
+
+      <!-- FORECAST -->
+
+      <section class="forecast">
+        <h2>5 Day Forecast</h2>
+
+        <div class="forecast-container">
+          <div class="forecast-card">
+            <h3>Mon</h3>
+
+            <i class="fa-solid fa-cloud-sun"></i>
+
+            <p>31°</p>
+
+            <span>20% Rain</span>
+          </div>
+
+          <div class="forecast-card">
+            <h3>Tue</h3>
+
+            <i class="fa-solid fa-cloud-rain"></i>
+
+            <p>28°</p>
+
+            <span>70% Rain</span>
+          </div>
+
+          <div class="forecast-card">
+            <h3>Wed</h3>
+
+            <i class="fa-solid fa-cloud"></i>
+
+            <p>26°</p>
+
+            <span>10% Rain</span>
+          </div>
+
+          <div class="forecast-card">
+            <h3>Thu</h3>
+
+            <i class="fa-solid fa-sun"></i>
+
+            <p>32°</p>
+
+            <span>0% Rain</span>
+          </div>
+
+          <div class="forecast-card">
+            <h3>Fri</h3>
+
+            <i class="fa-solid fa-cloud-bolt"></i>
+
+            <p>24°</p>
+
+            <span>80% Rain</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- LOCAL LIFE -->
+
+      <section class="local-life">
+        <h2>Local Life</h2>
+
+        <div class="local-card">
+          <div class="flag" id="flag">🇯🇵</div>
+
+          <div class="local-info">
+            <h3 id="localLocation">Tokyo, Japan</h3>
+
+            <p>
+              Current Time:
+
+              <span id="localTime"> 10:32 PM </span>
+            </p>
+
+            <p id="timezone">Time Zone: GMT +9</p>
+
+            <p id="population">Population: 13.9 Million</p>
+
+            <p class="description" id="description">
+              Tokyo is the capital city of Japan known for its futuristic
+              skyline, technology, incredible food culture, and vibrant city
+              life.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- FOOTER -->
+
+      <footer>Crafted with ❤️ by WeatherVerse</footer>
+    </section>
+
+    <script src="script.js"></script>
+  </body>
+</html>
