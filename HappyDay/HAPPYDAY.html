@@ -1,0 +1,133 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>HAPPYDAY</title>
+<meta name="claude:search" content="A playful to-do list and planner. Add, sort and finish tasks, plan by week or month, and grow a flower as the day gets done. Pastel 3D cards around a smiling sun.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Nunito:wght@500;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FFFDF7;--card:#fff;--ink:#33313D;--y:#FFE89A;--p:#FFBFA9;--l:#C9B8F5;--s:#A9D8F5;--m:#B8E6C9;--sh:#33313d1f;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#24222d;--card:#34313f;--ink:#fbf7ee;--sh:#0006;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#24222d;--card:#34313f;--ink:#fbf7ee;--sh:#0006;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(60vw 50vh at 90% 0,#ffe89a55,transparent),radial-gradient(50vw 50vh at 0 60%,#c9b8f544,transparent),var(--bg);color:var(--ink);font:500 16px Nunito,system-ui,sans-serif;min-height:100vh;overflow-x:hidden}
+h1,h2,h3{font-family:'Bricolage Grotesque',Nunito,sans-serif;font-weight:800;margin:0 0 8px;line-height:1.05}
+main{max-width:1000px;margin:auto;padding:16px 16px 110px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:99px;padding:9px 16px;background:var(--card);box-shadow:0 4px 0 var(--sh);font-weight:800;transition:transform .35s cubic-bezier(.3,2,.5,1),box-shadow .2s}
+button:hover{transform:translateY(-2px)}button:active{transform:translateY(3px) scale(.96);box-shadow:0 1px 0 var(--sh)}
+:focus-visible{outline:3px solid #8a6be0;outline-offset:3px}
+.on,.go{background:var(--y);color:#33313D}
+.hero{display:grid;grid-template-columns:1.2fr 1fr;align-items:center;min-height:86vh;gap:20px}
+.hero h1{font-size:clamp(2.6rem,6.5vw,5rem);animation:pop .8s both}.go{font-size:1.15rem;padding:16px 26px}
+.world{position:relative;height:340px;perspective:700px;transition:transform .2s}
+.sun{position:absolute;inset:60px 0 0;margin:auto;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff8d6,#FFE89A 45%,#FFBFA9);box-shadow:inset -18px -20px 34px #e8907055,0 30px 50px var(--sh);animation:float 5s ease-in-out infinite}
+.sun:before{content:"•ᴗ•";position:absolute;inset:0;display:grid;place-items:center;font-size:64px;color:#33313D}
+.sun:hover{animation:wig .7s}
+.world i{position:absolute;font-style:normal;font-size:38px;animation:float 4s ease-in-out infinite;translate:calc(var(--x,0)*var(--d)) calc(var(--yy,0)*var(--d));transition:translate .3s}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
+.top{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center}
+.flower{text-align:center;font-weight:800}.flower svg{width:140px}.flower g,.flower circle{transition:.9s cubic-bezier(.3,1.7,.5,1);transform-origin:60px 55px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}.filters>*{padding:8px 12px;border:2px solid var(--l);border-radius:14px;background:var(--card);min-width:0}
+#list{display:grid;gap:14px;perspective:900px}
+.task{display:flex;gap:12px;align-items:center;background:var(--card);padding:14px;border-radius:26px 12px 26px 12px;box-shadow:0 8px 20px var(--sh);border-left:10px solid var(--c);transition:transform .25s,box-shadow .25s,opacity .4s;animation:pop .5s backwards}
+.task:hover{box-shadow:0 18px 32px var(--sh)}.task.done h3{text-decoration:line-through;opacity:.6}
+.task div{flex:1;min-width:0;overflow-wrap:anywhere}.task h3{margin:0;font-size:1.15rem}.task p{margin:3px 0}
+.tag{display:inline-block;background:var(--c);color:#33313D;border-radius:9px;padding:1px 8px;margin:3px 4px 0 0;font-size:.8rem;font-weight:800}
+.task button{padding:6px 9px}
+.check{width:40px;height:40px;flex:none;border-radius:14px;border:3px solid var(--ink);display:grid;place-items:center}
+.check svg{width:24px;fill:none;stroke:#2f9460;stroke-width:4;stroke-linecap:round;stroke-dasharray:32;stroke-dashoffset:32;transition:stroke-dashoffset .4s .15s}
+.done .check svg,.going .check svg{stroke-dashoffset:0}.going .check{animation:flip .6s}.going{transform:scale(.94);opacity:.4}
+.grab{touch-action:none;cursor:grab}.drag{opacity:.7;rotate:-1.5deg}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:12px 0 18px;animation:slide .4s}
+.cal button{border-radius:16px;padding:8px 2px;font-size:.85rem}.cal .dim{opacity:.45}.cal small{display:block}
+.empty{text-align:center;padding:30px}.empty b{display:block;font-size:70px;animation:float 4s ease-in-out infinite}
+#add{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom,0px));width:68px;height:68px;border-radius:24px;font-size:36px;padding:0;background:var(--p);color:#33313D;z-index:3}
+#add:hover{rotate:12deg;scale:1.1;box-shadow:0 0 30px var(--p)}
+dialog{border:0;border-radius:32px;background:var(--card);color:var(--ink);width:min(440px,94vw);padding:22px;animation:pop .5s cubic-bezier(.3,1.7,.5,1)}dialog::backdrop{background:#33313d88}
+form label{display:block;margin:8px 0;font-weight:800;font-size:.9rem}form input,form select,form textarea{display:block;width:100%;padding:9px;border-radius:12px;border:2px solid var(--l);background:var(--bg)}
+#toast{position:fixed;left:16px;bottom:calc(100px + env(safe-area-inset-bottom,0px));background:var(--m);color:#33313D;padding:12px 18px;border-radius:18px;font-weight:800;z-index:5}#toast:empty{display:none}
+.bit{position:fixed;pointer-events:none;z-index:9;font-size:20px}
+#dot,#ring{position:fixed;left:0;top:0;pointer-events:none;z-index:8;border-radius:50%;display:none}
+#dot{width:8px;height:8px;margin:-4px;background:var(--ink)}#ring{width:34px;height:34px;margin:-17px;border:2px solid #8a6be0;transition:width .2s,height .2s,margin .2s,background .2s}
+#ring.big{width:54px;height:54px;margin:-27px;background:#c9b8f533}#ring.hold:after{content:"✥";position:absolute;right:-10px;bottom:-10px}
+@media(pointer:fine){.cur,.cur button,.cur .grab{cursor:none}.cur #dot,.cur #ring{display:block}dialog,dialog *{cursor:auto!important}}
+@media(max-width:650px){.hero,.top{grid-template-columns:1fr}.world{height:280px}#nav{position:fixed;left:0;right:0;bottom:0;margin:0;padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px));background:var(--card);flex-wrap:nowrap;overflow-x:auto;z-index:2}#nav button{flex:none}#add{bottom:calc(76px + env(safe-area-inset-bottom,0px))}#toast{bottom:160px}.task{flex-wrap:wrap}.task div{flex-basis:60%}}
+@keyframes float{50%{transform:translateY(-16px) rotate(5deg)}}@keyframes pop{from{opacity:0;transform:translateY(30px) scale(.9)}}@keyframes wig{30%{transform:rotate(-12deg) scale(1.1)}70%{transform:rotate(10deg)}}@keyframes flip{to{transform:rotateY(360deg)}}@keyframes slide{from{opacity:0;transform:translateX(calc(var(--dir,1)*50px))}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.bit{display:none}}
+</style></head><body>
+<main>
+<section class="hero">
+<div><h1>Make today a little more wonderful.</h1><p>Small steps. Big feelings. Beautiful days.</p><button class="go" onclick="dash.scrollIntoView()">Let's get things done!</button></div>
+<div class="world" id="world"><div class="sun"></div><i style="left:5%;top:30px;--d:30px">🌸</i><i style="right:6%;top:20px;--d:-22px">⭐</i><i style="left:12%;bottom:10px;--d:-36px">☁️</i><i style="right:10%;bottom:30px;--d:44px">🪐</i><i style="left:47%;top:0;--d:15px">📒</i></div>
+</section>
+<section id="dash">
+<div class="top"><div><h2>Hello, sunshine! ☀️</h2><p id="greet"></p><p id="msg"></p><button id="snd" aria-pressed="false">🔇 Sound off</button></div>
+<div class="flower"><svg viewBox="0 0 120 130" aria-hidden="true"><path d="M60 60v60" stroke="#62ad7d" stroke-width="7"/><g id="bloom" fill="#FFBFA9"></g><circle id="core" cx="60" cy="55" r="15" fill="#FFE89A"/></svg><div id="stats" aria-live="polite"></div></div></div>
+<nav id="nav" aria-label="Views"></nav>
+<div id="cal"></div>
+<div class="filters"><input id="q" type="search" placeholder="Search tasks" aria-label="Search tasks"><select id="fc" aria-label="Category"></select><select id="fp" aria-label="Priority"><option value="">Any priority</option><option>High</option><option>Medium</option><option>Low</option></select><select id="fs" aria-label="Status"><option value="">Any status</option><option value="open">Open</option><option value="done">Done</option></select><input id="fd" type="date" aria-label="Due date"></div>
+<div id="list"></div>
+</section></main>
+<button id="add" aria-label="Add task">+</button>
+<dialog id="dlg"><form method="dialog" id="form"><h2 id="ft"></h2>
+<label>Task title<input name="title" required maxlength="100"></label><label>Short description<textarea name="note" rows="2"></textarea></label>
+<label>Due date<input name="due" type="date"></label><label>Priority<select name="pri"><option>Low</option><option selected>Medium</option><option>High</option></select></label>
+<label>Category<select name="cat"></select></label><label>Reminder (optional, while this page is open)<input name="rem" type="datetime-local"></label>
+<button class="go" value="ok">Save task</button> <button value="no" formnovalidate>Cancel</button></form></dialog>
+<div id="toast" role="status"></div><div id="dot"></div><div id="ring"></div>
+<script>
+const $=s=>document.querySelector(s),C={Personal:['🌷','#FFBFA9'],Work:['💼','#A9D8F5'],Study:['📚','#C9B8F5'],Health:['🍎','#B8E6C9'],Creative:['🎨','#FFE89A'],Other:['✨','#e3ddd2']};
+const iso=d=>new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10),day=s=>new Date(s+'T12:00'),today=()=>iso(new Date),nice=s=>day(s).toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short'});
+const esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+let T=[],view='My Day',sel=today(),cur=new Date,month=false,edit=null,sound=false,party='',calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+try{T=JSON.parse(localStorage.happyday||'[]');party=localStorage.hdparty||''}catch{}
+const save=()=>{try{localStorage.happyday=JSON.stringify(T)}catch{toast('This browser is blocking saving.')}};
+let tt;function toast(m,undo){const t=$('#toast');t.textContent=m;if(undo){const b=document.createElement('button');b.textContent='Undo';b.onclick=()=>{undo();t.textContent=''};t.append(' ',b)}clearTimeout(tt);tt=setTimeout(()=>t.textContent='',6000)}
+function burst(x,y,n,s='⭐🌸✨🟡'){if(calm)return;const a=[...s];for(let i=0;i<n;i++){const e=document.createElement('span');e.className='bit';e.textContent=a[i%a.length];e.style.cssText=`left:${x}px;top:${y}px`;document.body.append(e);e.animate([{transform:'none'},{transform:`translate(${Math.random()*240-120}px,${Math.random()*220-150}px) rotate(300deg)`,opacity:0}],{duration:900,easing:'ease-out'}).onfinish=()=>e.remove()}}
+function ding(){if(!sound)return;const a=ding.a||=new AudioContext;[660,990].forEach((f,i)=>{const o=a.createOscillator(),g=a.createGain(),t=a.currentTime+i*.1;o.frequency.value=f;g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+.3);o.connect(g).connect(a.destination);o.start(t);o.stop(t+.3)})}
+const mine=()=>T.filter(t=>t.due===today()||t.doneOn===today()||(!t.done&&t.due&&t.due<today()));
+function shown(){const q=$('#q').value.toLowerCase(),n=today();let a=view==='My Day'?mine():view==='Upcoming'?T.filter(t=>t.due>n&&!t.done):view==='Completed'?T.filter(t=>t.done):view==='Calendar'?T.filter(t=>t.due===sel):T;
+return a.filter(t=>(t.title+' '+t.note).toLowerCase().includes(q)&&(!fc.value||t.cat===fc.value)&&(!fp.value||t.pri===fp.value)&&(!fs.value||t.done===(fs.value==='done'))&&(!fd.value||t.due===fd.value)).sort((a,b)=>T.indexOf(a)-T.indexOf(b))}
+function render(){const m=mine(),d=m.filter(t=>t.done).length,p=m.length?Math.round(d/m.length*100):0;
+$('#stats').innerHTML=`${p}% bloomed<br>${d} done, ${m.length-d} to go`;
+$('#bloom').style.transform=`scale(${.3+p*.007}) rotate(${p}deg)`;$('#core').style.transform=`scale(${.6+p/200})`;
+$('#nav').innerHTML=[['My Day','☀️'],['Upcoming','🚀'],['All Tasks','🗂️'],['Completed','🏅'],['Categories','🎨'],['Calendar','📅']].map(([v,i])=>`<button data-view="${v}" class="${v===view?'on':''}" aria-pressed="${v===view}">${i} ${v}</button>`).join('');
+let h='';if(view==='Categories')h='<nav>'+Object.entries(C).map(([k,[i,c]])=>`<button data-cat="${k}" style="background:${c};color:#33313D" aria-pressed="${fc.value===k}">${fc.value===k?'✓ ':''}${i} ${k} (${T.filter(t=>t.cat===k).length})</button>`).join('')+'</nav>';
+if(view==='Calendar'){const s=month?new Date(cur.getFullYear(),cur.getMonth(),1,12):new Date(cur);s.setHours(12);s.setDate(s.getDate()-(s.getDay()+6)%7);
+h=`<h3>${cur.toLocaleDateString(undefined,{month:'long',year:'numeric'})}</h3><button data-step="-1" aria-label="Previous">◀</button> <button data-step="1" aria-label="Next">▶</button> <button data-step="0">Today</button> <button data-mode>${month?'Week view':'Month view'}</button><div class="cal">`;
+for(let i=0;i<(month?42:7);i++){const x=new Date(s);x.setDate(s.getDate()+i);const k=iso(x),a=T.filter(t=>t.due===k),n=a.filter(t=>t.done).length;h+=`<button data-date="${k}" class="${k===sel?'on':''} ${month&&x.getMonth()!==cur.getMonth()?'dim':''}" aria-label="${nice(k)}, ${a.length} tasks, ${n} done"><small>${x.toLocaleDateString(undefined,{weekday:'short'})}</small>${x.getDate()}<small>${a.length?(n===a.length?'🌼':n+'/'+a.length):'·'}</small></button>`}h+='</div>'}
+$('#cal').innerHTML=h;
+const L=shown();$('#list').innerHTML=L.length?L.map(t=>`<article class="task ${t.done?'done':''}" data-id="${t.id}" style="--c:${C[t.cat][1]}">
+<button class="check" data-act="check" role="checkbox" aria-checked="${t.done}" aria-label="Complete ${esc(t.title)}"><svg viewBox="0 0 24 24"><path d="M4 13l5 5L20 6"/></svg></button>
+<div><h3>${esc(t.title)}</h3>${t.note?`<p>${esc(t.note)}</p>`:''}<span class="tag">${C[t.cat][0]} ${t.cat}</span><span class="tag">${{Low:'▁',Medium:'▃',High:'▇'}[t.pri]} ${t.pri}</span>${t.due?`<span class="tag">${!t.done&&t.due<today()?'Overdue: ':''}${nice(t.due)}</span>`:''}${t.rem?'<span class="tag">⏰</span>':''}</div>
+<button class="grab" aria-label="Reorder: drag or use arrow keys">⠿</button><button data-act="edit" aria-label="Edit">✏️</button><button data-act="del" aria-label="Delete">🗑️</button></article>`).join(''):`<div class="empty"><b>${T.length?'🔍':'📒'}</b><h2>${T.length?'Nothing here right now.':'A fresh page, a fresh start.'}</h2><p>${T.length?'Try another view or clear a filter.':'Nothing on your list yet. What shall we make happen?'}</p><button class="go" data-new>${T.length?'Add a task':'Add your first task'}</button></div>`}
+function open(t){edit=t;const f=$('#form');f.reset();$('#ft').textContent=t?'Edit task':'A new little adventure';f.due.value=view==='Calendar'?sel:today();if(t)for(const k of['title','note','due','pri','cat','rem'])f[k].value=t[k];dlg.showModal()}
+$('#form').onsubmit=e=>{if(e.submitter?.value==='no')return;const v=Object.fromEntries(new FormData(e.target));v.title=v.title.trim();if(!v.title){e.preventDefault();return toast('Give the task a title.')}if(edit)Object.assign(edit,v,{rang:edit.rem===v.rem&&edit.rang});else T.unshift({...v,id:Date.now()+'',done:false});save();render()};
+$('#add').onclick=()=>open();
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,c=b.closest('.task'),t=c&&T.find(x=>x.id===c.dataset.id);
+if('new'in d)open();if(d.view){view=d.view;fc.value='';render()}if(d.cat){fc.value=fc.value===d.cat?'':d.cat;render()}
+if(d.step){const n=+d.step;if(!n){cur=new Date;sel=today()}else if(month)cur=new Date(cur.getFullYear(),cur.getMonth()+n,1);else cur.setDate(cur.getDate()+7*n);document.body.style.setProperty('--dir',n||1);render()}
+if('mode'in d){month=!month;render()}if(d.date){sel=d.date;cur=day(sel);render()}
+if(d.act==='edit')open(t);
+if(d.act==='del'){const i=T.indexOf(t);c.animate({transform:'translateX(110%) rotate(8deg)',opacity:0},350).onfinish=()=>{T.splice(i,1);save();render();toast('Task deleted.',()=>{T.splice(i,0,t);save();render()})}}
+if(d.act==='check'&&!c.classList.contains('going')){const r=b.getBoundingClientRect(),was=t.done;if(!was){c.classList.add('going');burst(r.x,r.y,14);ding()}setTimeout(()=>{t.done=!was;t.doneOn=t.done?today():'';save();render();const m=mine();if(t.done&&m.length&&m.every(x=>x.done)&&party!==today()){party=today();try{localStorage.hdparty=party}catch{}toast('🌞 YOU DID IT! TODAY LOOKS GOOD ON YOU.');burst(innerWidth/2,innerHeight/2,70,'🌞⭐🎉🌸')}else if(t.done)say()},was||calm?0:650)}});
+function reorder(){const ids=[...$('#list').children].map(x=>x.dataset.id),slots=ids.map(id=>T.findIndex(x=>x.id===id)).sort((a,b)=>a-b),items=ids.map(id=>T.find(x=>x.id===id));slots.forEach((s,i)=>T[s]=items[i]);save()}
+let drag;const list=$('#list');
+list.onpointerdown=e=>{if(e.target.closest('.grab')){drag=e.target.closest('.task');drag.classList.add('drag');e.preventDefault()}};
+addEventListener('pointermove',e=>{if(!drag)return;const o=document.elementFromPoint(e.clientX,e.clientY)?.closest('.task');if(o&&o!==drag){const r=o.getBoundingClientRect();list.insertBefore(drag,e.clientY>r.y+r.height/2?o.nextSibling:o)}});
+for(const ev of['pointerup','pointercancel'])addEventListener(ev,()=>{if(drag){drag.classList.remove('drag');drag=null;reorder()}});
+list.onkeydown=e=>{if(!e.target.matches('.grab')||!/Arrow(Up|Down)/.test(e.key))return;e.preventDefault();const c=e.target.closest('.task'),o=e.key==='ArrowUp'?c.previousElementSibling:c.nextElementSibling;if(o){list.insertBefore(c,e.key==='ArrowUp'?o:o.nextSibling);e.target.focus();reorder()}};
+const M=["You're doing better than you think.","One little task at a time.","Look at you making progress!","Your future self says thank you.","Progress is progress, even when it's tiny."];let mi=0;const say=()=>$('#msg').textContent=M[mi++%M.length];
+const opts=Object.keys(C).map(k=>`<option value="${k}">${C[k][0]} ${k}</option>`).join('');fc.innerHTML='<option value="">All categories</option>'+opts;$('#form').cat.innerHTML=opts;
+for(const i of[q,fc,fp,fs,fd])i.oninput=render;
+$('#snd').onclick=e=>{sound=!sound;e.target.textContent=sound?'🔊 Sound on':'🔇 Sound off';e.target.setAttribute('aria-pressed',sound);ding()};
+const hr=new Date().getHours();$('#greet').textContent=`Good ${hr<12?'morning':hr<17?'afternoon':'evening'}. ${nice(today())}. Today is full of possibilities.`;
+for(let i=0;i<8;i++)$('#bloom').innerHTML+=`<ellipse cx="60" cy="25" rx="14" ry="27" transform="rotate(${i*45} 60 55)" opacity="${i%2?.75:1}"/>`;
+say();setInterval(say,20000);render();
+setInterval(()=>{const n=Date.now();for(const t of T)if(t.rem&&!t.rang&&!t.done&&new Date(t.rem)<=n){t.rang=true;save();toast('⏰ '+t.title);ding()}},5000);
+const fine=matchMedia('(pointer:fine)').matches&&!calm;let x=0,y=0,rx=0,ry=0,tilt,mag,n=0;
+if(fine){document.body.classList.add('cur');(function f(){rx+=(x-rx)*.18;ry+=(y-ry)*.18;$('#dot').style.transform=`translate(${x}px,${y}px)`;const s=Math.min(Math.hypot(x-rx,y-ry)/150,.4);$('#ring').style.transform=`translate(${rx}px,${ry}px) rotate(${Math.atan2(y-ry,x-rx)}rad) scale(${1+s},${1-s/2})`;requestAnimationFrame(f)})();
+addEventListener('pointermove',e=>{x=e.clientX;y=e.clientY;const el=e.target,w=$('#world');w.style.setProperty('--x',x/innerWidth-.5);w.style.setProperty('--yy',y/innerHeight-.5);
+const c=el.closest('.task');if(tilt&&tilt!==c)tilt.style.transform='';tilt=c;if(c&&!drag){const r=c.getBoundingClientRect();c.style.transform=`translateY(-4px) rotateX(${-((y-r.y)/r.height-.5)*7}deg) rotateY(${((x-r.x)/r.width-.5)*5}deg)`}
+const b=el.closest('button');if(mag&&mag!==b)mag.style.translate='';mag=b;if(b&&!b.matches('.grab,.check')){const r=b.getBoundingClientRect();b.style.translate=`${(x-r.x-r.width/2)*.12}px ${(y-r.y-r.height/2)*.2}px`}
+$('#ring').classList.toggle('big',!!el.closest('button,.task,.sun,select,input'));$('#ring').classList.toggle('hold',!!el.closest('.grab'));if(++n%14===0)burst(x,y,1,'·')});
+addEventListener('pointerdown',()=>$('#ring').animate({scale:[1,.5,1.3,1]},400))}
+</script></body></html>
