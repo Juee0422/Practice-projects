@@ -23,7 +23,8 @@ Category	What’s happening
 🎨 UI & Design	Experimenting with layouts, styling and visual experiences.
 ⚙️ Programming	Practising logic, functionality and problem-solving.
 🤖 Technology	Exploring tools, frameworks and emerging technologies.
-💡 Creative Experiments	Turning interesting ideas into working prototypes.
+
+
 
 ⸻
 
